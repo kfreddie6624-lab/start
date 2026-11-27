@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171a21">
+  <title>About InTheLoop</title>
+  <style>
+    :root {
+      --page: #1b2838;
+      --panel: #202f42;
+      --panel-light: #26394f;
+      --line: #344b63;
+      --text: #d6e0eb;
+      --muted: #91a4b8;
+      --accent: #66c0f4;
+      --accent-dark: #2a83b9;
+      --white: #f2f6fa;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--text);
+      font: 15px/1.6 Arial, Helvetica, sans-serif;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: #fff; text-decoration: underline; }
+    .topbar {
+      background: #171a21;
+      border-bottom: 1px solid #090d13;
+      box-shadow: 0 2px 8px #0005;
+    }
+    .topbar-inner {
+      max-width: 1120px; margin: auto; min-height: 66px; padding: 0 22px;
+      display: flex; align-items: center; gap: 34px;
+    }
+    .brand {
+      color: var(--white); font-size: 25px; font-weight: 800;
+      letter-spacing: -1.2px; white-space: nowrap;
+    }
+    .brand span { color: var(--accent); }
+    nav { display: flex; align-items: center; gap: 25px; }
+    nav a {
+      color: #c6d4df; font-size: 13px; font-weight: bold;
+      text-transform: uppercase; letter-spacing: .5px;
+    }
+    nav a.active, nav a:hover { color: var(--accent); text-decoration: none; }
+    .nav-spacer { flex: 1; }
+    .login-link {
+      border: 1px solid #536b82; padding: 7px 13px; border-radius: 2px;
+      color: #c7d5e0; font-size: 12px; text-transform: uppercase; font-weight: bold;
+    }
+    .hero {
+      background: linear-gradient(110deg, #18354c 0%, #1b2838 62%, #24384b 100%);
+      border-bottom: 1px solid #31465a;
+    }
+    .hero-inner { max-width: 1120px; margin: auto; padding: 46px 22px 42px; }
+    .eyebrow {
+      color: var(--accent); text-transform: uppercase; letter-spacing: 2px;
+      font-size: 11px; font-weight: bold; margin-bottom: 8px;
+    }
+    h1 { color: var(--white); font-size: clamp(34px, 5vw, 48px); line-height: 1.1; margin: 0 0 12px; }
+    .hero p { max-width: 720px; margin: 0; color: #c4d5e4; font-size: 17px; }
+    .page-wrap {
+      max-width: 1120px; margin: 28px auto 70px; padding: 0 22px;
+      display: grid; grid-template-columns: minmax(0, 1fr) 265px; gap: 24px;
+      align-items: start;
+    }
+    main { min-width: 0; }
+    .section {
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: 3px; margin-bottom: 20px; overflow: hidden;
+      box-shadow: 0 3px 10px #0002;
+    }
+    .section-heading {
+      background: linear-gradient(90deg, #2b4963, #24394f);
+      border-bottom: 1px solid var(--line); padding: 11px 17px;
+      color: #eaf4fc; font-size: 17px; font-weight: bold;
+    }
+    .section-body { padding: 18px; }
+    .section-body p { margin: 0 0 12px; }
+    .section-body p:last-child { margin-bottom: 0; }
+    .features {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px;
+    }
+    .feature {
+      background: #1a2736; border: 1px solid #34495d; padding: 13px 14px;
+      min-height: 94px; border-radius: 2px;
+    }
+    .feature h3 { margin: 0 0 4px; color: #e8f2fa; font-size: 14px; }
+    .feature p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
+    .feature-mark { color: var(--accent); margin-right: 7px; font-size: 14px; }
+    .people { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+    .person {
+      display: flex; gap: 13px; align-items: center; padding: 15px;
+      background: #1a2736; border: 1px solid #34495d; border-radius: 2px;
+    }
+    .avatar {
+      width: 48px; height: 48px; flex: 0 0 48px; display: grid; place-items: center;
+      border-radius: 3px; background: linear-gradient(145deg, #397da7, #23445e);
+      color: white; font-size: 19px; font-weight: bold;
+      border: 1px solid #5b91b5;
+    }
+    .person h3 { margin: 0 0 2px; color: #f0f6fb; font-size: 16px; }
+    .person p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.4; }
+    aside .side-box {
+      background: var(--panel); border: 1px solid var(--line); margin-bottom: 16px;
+      border-radius: 3px; overflow: hidden;
+    }
+    .side-title {
+      padding: 10px 13px; background: #263d54; border-bottom: 1px solid var(--line);
+      color: #e7f1fa; font-size: 13px; font-weight: bold; text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+    .side-content { padding: 13px; color: var(--muted); font-size: 13px; }
+    .side-content p { margin: 0 0 10px; }
+    .side-content p:last-child { margin-bottom: 0; }
+    .side-links { list-style: none; margin: 0; padding: 0; }
+    .side-links li { border-bottom: 1px solid #304458; padding: 7px 0; }
+    .side-links li:first-child { padding-top: 0; }
+    .side-links li:last-child { border: 0; padding-bottom: 0; }
+    .side-links a { display: block; }
+    .tag {
+      display: inline-block; padding: 2px 7px; margin: 2px 3px 2px 0;
+      background: #263e54; border: 1px solid #3c5a74; color: #b8d9ed;
+      border-radius: 2px; font-size: 11px;
+    }
+    footer {
+      background: #171a21; border-top: 1px solid #0c1118; color: #718397;
+      text-align: center; padding: 22px; font-size: 12px;
+    }
+    @media (max-width: 760px) {
+      .topbar-inner { flex-wrap: wrap; gap: 13px; padding-top: 13px; padding-bottom: 13px; }
+      nav { order: 3; width: 100%; gap: 18px; flex-wrap: wrap; }
+      .nav-spacer { display: none; }
+      .login-link { margin-left: auto; }
+      .page-wrap { grid-template-columns: 1fr; margin-top: 20px; }
+      aside { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .side-box { margin-bottom: 0; }
+    }
+    @media (max-width: 520px) {
+      .features, .people, aside { grid-template-columns: 1fr; }
+      .hero-inner { padding-top: 34px; padding-bottom: 32px; }
+      .hero p { font-size: 15px; }
+      .page-wrap { padding: 0 13px; }
+      .topbar-inner { padding-left: 13px; padding-right: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#" aria-label="InTheLoop home">InThe<span>Loop</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#">Home</a>
+        <a href="#features">Features</a>
+        <a href="#creators">About</a>
+        <a href="#">Forums</a>
+        <a href="#">Games</a>
+      </nav>
+      <div class="nav-spacer"></div>
+      <a class="login-link" href="#">Sign in</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">The enthusiast's coaster logbook</div>
+      <h1>About InTheLoop</h1>
+      <p>One place to keep track of every coaster you've ridden, every park you've visited, and everything in between.</p>
+    </div>
+  </section>
+
+  <div class="page-wrap">
+    <main>
+      <section class="section" id="about">
+        <div class="section-heading">What is InTheLoop (ITL)?</div>
+        <div class="section-body">
+          <p>InTheLoop (ITL) is a community-driven app built for roller coaster and theme park enthusiasts. It gives you a place to record your coaster credits, keep track of the parks you've explored, and look back on your experiences.</p>
+          <p>Whether you're a casual park visitor or a dedicated thoosie chasing your next credit, InTheLoop brings your theme park history, ratings, reviews, photos and community together in one place.</p>
+        </div>
+      </section>
+
+      <section class="section" id="features">
+        <div class="section-heading">Features</div>
+        <div class="section-body">
+          <div class="features">
+            <article class="feature">
+              <h3><span class="feature-mark">◆</span>Free</h3>
+              <p>Core InTheLoop features are free to use, so everyone can start building their coaster history.</p>
+            </article>
+            <article class="feature">
+              <h3><span class="feature-mark">▤</span>Open-Source Database</h3>
+              <p>A shared roller coaster and theme park database that can grow with the enthusiast community.</p>
+            </article>
+            <article class="feature">
+              <h3><span class="feature-mark">★</span>Logging, Rating &amp; Reviewing</h3>
+              <p>Log the coasters you've ridden, give them ratings, and write reviews about your experiences.</p>
+            </article>
+            <article class="feature">
+              <h3><span class="feature-mark">▧</span>Gallery</h3>
+              <p>Share and browse photos from rides, parks, trips and enthusiast events.</p>
+            </article>
+            <article class="feature">
+              <h3><span class="feature-mark">☰</span>Forums</h3>
+              <p>Discuss the latest news, share trip reports, debate rankings and connect with other enthusiasts.</p>
+            </article>
+            <article class="feature">
+              <h3><span class="feature-mark">▣</span>Games</h3>
+              <p>Take a break with coaster-themed games, challenges and community activities.</p>
+            </article>
+            <article class="feature">
+              <h3><span class="feature-mark">▥</span>Statistics</h3>
+              <p>Explore your personal stats, from ride counts and park visits to ratings and milestones.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="creators">
+        <div class="section-heading">The Creators</div>
+        <div class="section-body">
+          <div class="people">
+            <article class="person">
+              <div class="avatar" aria-hidden="true">R</div>
+              <div>
+                <h3>Rob</h3>
+                <p>Co-Founder</p>
+                <p>Lead Developer</p>
+              </div>
+            </article>
+            <article class="person">
+              <div class="avatar" aria-hidden="true">F</div>
+              <div>
+                <h3>Freddie</h3>
+                <p>Co-Founder</p>
+                <p>Project Manager</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <aside>
+      <section class="side-box">
+        <div class="side-title">InTheLoop at a glance</div>
+        <div class="side-content">
+          <p>A home for your theme park history and the coaster community.</p>
+          <span class="tag">Roller coasters</span>
+          <span class="tag">Theme parks</span>
+          <span class="tag">Community</span>
+        </div>
+      </section>
+      <section class="side-box">
+        <div class="side-title">Explore InTheLoop</div>
+        <div class="side-content">
+          <ul class="side-links">
+            <li><a href="#about">What is InTheLoop?</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#creators">Meet the creators</a></li>
+          </ul>
+        </div>
+      </section>
+      <section class="side-box">
+        <div class="side-title">Built for enthusiasts</div>
+        <div class="side-content">
+          From your first coaster to your thousandth, keep every ride in the loop.
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <footer>
+    InTheLoop (ITL) · Made for roller coaster and theme park enthusiasts
+  </footer>
+</body>
+</html>
